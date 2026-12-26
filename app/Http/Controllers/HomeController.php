@@ -22,7 +22,21 @@ class HomeController extends Controller
     }
     function studentindex()
     {
-        return view("student.index");
+        $response = DB::select("SELECT * from student_tb;");
+      
+        $totalstudent = count($response);
+        $totalcourse = count(DB::select("select DISTINCT student_course  from student_tb;"));
+        $totalinst = count(DB::select("select DISTINCT student_institute  from student_tb;"));
+        $year = DB::select("SELECT course_duration from student_tb;");
+        $avgval =0;
+        for($i=0;$i<count($year);$i++){
+            $avgval+=$year[$i]->course_duration;
+        }
+        $avgduration =  $avgval / count($year);
+        
+
+
+        return view("student.index",compact("response","totalstudent","totalcourse","totalinst","avgduration"));
     }
     function studentedit()
     {

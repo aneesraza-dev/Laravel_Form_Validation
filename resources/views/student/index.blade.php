@@ -393,12 +393,12 @@
     </style>
 </head>
 <body>
+   
     <div class="container">
         <div class="top-bar">
             <div class="brand">
                 <i class="fas fa-user-graduate"></i>
                 <h1>Student Management</h1>
-                <span>Dashboard</span>
             </div>
             <a href="{{url('/student/create')}}" class="btn-create">
                 <i class="fas fa-plus-circle"></i> Add Student
@@ -410,28 +410,28 @@
                 <div class="stat-icon"><i class="fas fa-users"></i></div>
                 <div class="stat-info">
                     <h3>Total Students</h3>
-                    <p>1,248</p>
+                    <p>{{$totalstudent}}</p>
                 </div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon"><i class="fas fa-book-open"></i></div>
                 <div class="stat-info">
-                    <h3>Active Courses</h3>
-                    <p>24</p>
+                    <h3>Total Courses</h3>
+                    <p>{{$totalcourse}}</p>
                 </div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon"><i class="fas fa-university"></i></div>
                 <div class="stat-info">
                     <h3>Institutes</h3>
-                    <p>12</p>
+                    <p>{{$totalinst}}</p>
                 </div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon"><i class="fas fa-clock"></i></div>
                 <div class="stat-info">
                     <h3>Avg. Duration</h3>
-                    <p>3.2 yrs</p>
+                    <p>{{$avgduration}} yrs</p>
                 </div>
             </div>
         </div>
@@ -454,27 +454,27 @@
                         <th>Gender</th>
                         <th>Institute</th>
                         <th>Duration</th>
-                        <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                  @foreach ($response as $item )
+                        <tr>
                         <td>
                             <div class="student-cell">
-                                <div class="student-avatar">OC</div>
+                                <div class="student-avatar">{{$item->student_profile_image}}</div>
                                 <div>
-                                    <div class="student-name">Olivia Chen</div>
-                                    <div class="student-email">olivia.chen@example.com</div>
+                                    <div class="student-name">{{$item->student_name}}</div>
+                                    <div class="student-email">{{$item->student_email}}</div>
                                 </div>
                             </div>
                         </td>
-                        <td>12 Mar 2002</td>
-                        <td><span class="badge badge-course">Computer Science</span></td>
-                        <td><span class="badge badge-gender">Female</span></td>
-                        <td>Stanford University</td>
-                        <td>4 years</td>
-                        <td><span class="badge badge-active">Active</span></td>
+                        <td>{{$item->student_dob}}</td>
+                        <td><span class="badge badge-course">{{$item->student_course}}</span></td>
+                        <td><span class="badge badge-gender">{{$item->student_gender}}</span></td>
+                        <td>{{$item->student_institute}}</td>
+                        <td>{{$item->course_duration}}</td>
+                        
                         <td>
                             <div class="action-btns">
                                 <button class="action-btn"><i class="fas fa-eye"></i></button>
@@ -483,115 +483,12 @@
                             </div>
                         </td>
                     </tr>
-                    <tr>
-                        <td>
-                            <div class="student-cell">
-                                <div class="student-avatar">LM</div>
-                                <div>
-                                    <div class="student-name">Liam Martinez</div>
-                                    <div class="student-email">liam.martinez@example.com</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td>05 Jul 2001</td>
-                        <td><span class="badge badge-course">Data Science</span></td>
-                        <td><span class="badge badge-gender">Male</span></td>
-                        <td>MIT</td>
-                        <td>3 years</td>
-                        <td><span class="badge badge-active">Active</span></td>
-                        <td>
-                            <div class="action-btns">
-                                <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                <button class="action-btn"><i class="fas fa-edit"></i></button>
-                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="student-cell">
-                                <div class="student-avatar">SA</div>
-                                <div>
-                                    <div class="student-name">Sophia Anderson</div>
-                                    <div class="student-email">sophia.anderson@example.com</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td>23 Nov 2003</td>
-                        <td><span class="badge badge-course">Business Administration</span></td>
-                        <td><span class="badge badge-gender">Female</span></td>
-                        <td>Harvard University</td>
-                        <td>2 years</td>
-                        <td><span class="badge badge-active">Active</span></td>
-                        <td>
-                            <div class="action-btns">
-                                <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                <button class="action-btn"><i class="fas fa-edit"></i></button>
-                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="student-cell">
-                                <div class="student-avatar">NJ</div>
-                                <div>
-                                    <div class="student-name">Noah Johnson</div>
-                                    <div class="student-email">noah.johnson@example.com</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td>18 Jan 2002</td>
-                        <td><span class="badge badge-course">Mechanical Engineering</span></td>
-                        <td><span class="badge badge-gender">Male</span></td>
-                        <td>ETH Zurich</td>
-                        <td>4 years</td>
-                        <td><span class="badge badge-active">Active</span></td>
-                        <td>
-                            <div class="action-btns">
-                                <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                <button class="action-btn"><i class="fas fa-edit"></i></button>
-                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="student-cell">
-                                <div class="student-avatar">EW</div>
-                                <div>
-                                    <div class="student-name">Emma Wilson</div>
-                                    <div class="student-email">emma.wilson@example.com</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td>30 Sep 2003</td>
-                        <td><span class="badge badge-course">Fine Arts</span></td>
-                        <td><span class="badge badge-gender">Female</span></td>
-                        <td>RISD</td>
-                        <td>3 years</td>
-                        <td><span class="badge badge-active">Active</span></td>
-                        <td>
-                            <div class="action-btns">
-                                <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                <button class="action-btn"><i class="fas fa-edit"></i></button>
-                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
-                            </div>
-                        </td>
-                    </tr>
+                  @endforeach
+                  
                 </tbody>
             </table>
 
-            <div class="table-footer">
-                <span>Showing 1–5 of 1,248 students</span>
-                <div class="pagination">
-                    <button><i class="fas fa-chevron-left"></i></button>
-                    <button class="active">1</button>
-                    <button>2</button>
-                    <button>3</button>
-                    <button><i class="fas fa-chevron-right"></i></button>
-                </div>
-            </div>
+           
         </div>
     </div>
 </body>
