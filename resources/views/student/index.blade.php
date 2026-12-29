@@ -477,9 +477,9 @@
                         
                         <td>
                             <div class="action-btns">
-                                <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                <button class="action-btn"><i class="fas fa-edit"></i></button>
-                                <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                <a  href="#"class="action-btn"><i class="fas fa-eye"></i></a>
+                                <a  href="{{url('/student/edit/'.$item->id)}}"class="action-btn"><i class="fas fa-edit"></i></a>
+                                <a  href="{{url('/student/delete/'.$item->id)}}"class="action-btn delete"><i class="fas fa-trash"></i></a>
                             </div>
                         </td>
                     </tr>

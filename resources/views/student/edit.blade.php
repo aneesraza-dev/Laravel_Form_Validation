@@ -339,107 +339,186 @@
                 gap: 1rem;
             }
         }
+
+        .text-danger {
+            color: red;
+            text-transform: capitalize
+        }
     </style>
 </head>
 
 <body>
+
     <div class="form-card">
         <div class="form-header">
             <i class="fas fa-user-edit"></i>
             <h1>Edit student</h1>
-            <span><i class="fas fa-pen-alt" style="font-size: 0.8rem; margin-right: 4px;"></i>all fields required</span>
+            <span><i class="fas fa-pen-alt" style="font-size: 0.8rem; margin-right: 4px;"></i>all fields </span>
         </div>
 
-        <form class="student-form" >
+        <img src="{{ $finddata->student_profile_image }}" width="80" height="80" alt="image not found"
+            style="color: black;margin:10px 0px">
+        <form action="{{ url('/student/update/'.$finddata->id) }}" method="POST" class="student-form">
+            @csrf
             <div class="form-group">
+                <input type="hidden" name="oldimg" value="{{ $finddata->student_profile_image }}">
                 <label><i class="fas fa-user"></i> Student name</label>
                 <div class="input-wrapper">
                     <i class="fas fa-user"></i>
-                    <input type="text" placeholder="e.g. Aptech Student " required>
+                    <input type="text" name="studentname" value="{{ $finddata->student_name }}"
+                        placeholder="e.g. Aptech Student ">
                 </div>
+
+
+                @error('studentname')
+                    <span class="text-danger">field is required!</span>
+                @enderror
+
+
             </div>
 
             <div class="form-group">
                 <label><i class="fas fa-envelope"></i> Email address</label>
                 <div class="input-wrapper">
                     <i class="fas fa-envelope"></i>
-                    <input type="email" placeholder="aptechstudent@aptech.com" required>
+                    <input type="email" name="studentemail" value="{{ $finddata->student_email }}"
+                        placeholder="aptechstudent@aptech.com">
                 </div>
+
+                @error('studentemail')
+                    <span class="text-danger">field is required!</span>
+                @enderror
             </div>
 
             <div class="form-group">
                 <label><i class="fas fa-calendar-alt"></i> Date of birth</label>
                 <div class="input-wrapper">
                     <i class="fas fa-calendar-alt"></i>
-                    <input type="date" required>
+                    <input type="date" name="studentdob" value="{{ $finddata->student_dob }}">
                 </div>
+
+                @error('studentdob')
+                    <span class="text-danger">field is required!</span>
+                @enderror
             </div>
 
             <div class="form-group">
                 <label><i class="fas fa-camera"></i> Profile image</label>
                 <div class="input-wrapper file-input-wrapper">
-                    <input type="file" accept="image/png, image/jpeg, image/jpg" required>
+                    <input type="file" name="studentimage">
                 </div>
                 <div class="field-hint"><i class="fas fa-info-circle"></i> JPG, PNG (max 5MB)</div>
+                @error('studentimage')
+                    <span class="text-danger">field is required!</span>
+                @enderror
             </div>
 
             <div class="form-group">
                 <label><i class="fas fa-book-open"></i> Course</label>
                 <div class="input-wrapper">
                     <i class="fas fa-book-open"></i>
-                    <select required>
-                        <option value="" disabled selected>Select a course</option>
-                        <option value="Computer Science">Computer Science</option>
-                        <option value="Business Administration">Business Administration</option>
-                        <option value="Mechanical Engineering">Mechanical Engineering</option>
-                        <option value="Fine Arts">Fine Arts</option>
-                        <option value="Data Science">Data Science</option>
-                        <option value="Psychology">Psychology</option>
+                    <select name="studentcourse">
+                        <option disabled selected>Select a course</option>
+
+                        @php
+
+                            $course = [
+                                'Computer Science',
+                                'Business Administration',
+                                'Mechanical Engineering',
+                                'Fine Arts',
+                                'Data Science',
+                                'Psychology',
+                            ];
+                            $is_select = '';
+                        @endphp
+
+                        @foreach ($course as $item)
+                            @php
+                                if ($finddata->student_course === $item) {
+                                    $is_select = 'selected';
+                                } else {
+                                    $is_select = '';
+                                }
+                            @endphp
+
+                            <option {{ $is_select }} value="{{ $item }}">{{ $item }}</option>
+                        @endforeach
+
                     </select>
+
                 </div>
+                @error('studentcourse')
+                    <span class="text-danger">field is required!</span>
+                @enderror
             </div>
 
             <div class="form-group">
                 <label><i class="fas fa-venus-mars"></i> Gender</label>
                 <div class="gender-group">
+                    @php
+                        $is_gender = "";
+                        $gender = ["Male","Female","Other"];
+
+                    @endphp
+                    @foreach ($gender as $genderitem )
+                        @php
+                            if($genderitem === $finddata->student_gender){
+                                $is_gender="checked";
+                            }
+                            else{
+                                $is_gender = "";
+                            }
+                        @endphp
                     <label class="gender-option">
-                        <input type="radio" name="gender" value="Male" required> Male
+                        <input type="radio"  {{$is_gender}} name="studentgender" value="{{$genderitem}}"> {{$genderitem}}
                     </label>
                     <label class="gender-option">
-                        <input type="radio" name="gender" value="Female"> Female
-                    </label>
-                    <label class="gender-option">
-                        <input type="radio" name="gender" value="Other"> Other
-                    </label>
+                        @endforeach
+                   
                 </div>
+                @error('studentgender')
+                    <span class="text-danger">field is required!</span>
+                @enderror
             </div>
 
             <div class="form-group">
                 <label><i class="fas fa-university"></i> Institute</label>
                 <div class="input-wrapper">
                     <i class="fas fa-university"></i>
-                    <input type="text" placeholder="e.g. lincoln university" required>
+                    <input type="text" name="studentinstitute" value="{{ $finddata->student_institute }}"
+                        placeholder="e.g. lincoln university">
                 </div>
+                @error('studentinstitute')
+                    <span class="text-danger">field is required!</span>
+                @enderror
             </div>
 
             <div class="form-group">
                 <label><i class="fas fa-clock"></i> Course duration</label>
                 <div class="input-wrapper">
                     <i class="fas fa-clock"></i>
-                    <input type="text" placeholder="e.g. 4 years, 6 months" required>
+                    <input type="text" name="studentcourseduration" value="{{ $finddata->course_duration }}"
+                        placeholder="e.g. 4 years, 6 months">
                 </div>
+                @error('studentcourseduration')
+                    <span class="text-danger">field is required!</span>
+                @enderror
             </div>
 
             <div class="form-group full-width">
                 <label><i class="fas fa-map-pin"></i> Address</label>
                 <div class="input-wrapper">
                     <i class="fas fa-map-pin"></i>
-                    <textarea placeholder="Street, city, postal code, country" required></textarea>
+                    <textarea placeholder="Street, city, postal code, country"  name="studentaddress">{{$finddata->student_address}}</textarea>
                 </div>
+                @error('studentaddress')
+                    <span class="text-danger">field is required!</span>
+                @enderror
             </div>
 
             <div class="form-actions">
-              
+
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-check-circle"></i> Update student
                 </button>
